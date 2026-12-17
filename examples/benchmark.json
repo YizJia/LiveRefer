@@ -1,0 +1,71 @@
+[
+  {
+    "video_source": "LVOSv2",
+    "video_id": "synthetic",
+    "entry_index": 0,
+    "fps": 30,
+    "qa": [
+      {
+        "question_id": "000001",
+        "question_type": "MCQ",
+        "temporal": "Real-time Perception",
+        "task": "Spatial Relationship Understanding",
+        "question": "Which half contains <object 7>?",
+        "options": [
+          "A. Left",
+          "B. Right"
+        ],
+        "answer": [
+          "A"
+        ],
+        "query_frame_name": "00000006.jpg",
+        "query_frame_index": 6,
+        "target_objects": {
+          "<object 7>": {
+            "obj_id": "7",
+            "point": [
+              34,
+              28
+            ],
+            "box": [
+              26,
+              20,
+              16,
+              16
+            ],
+            "mask": null
+          }
+        }
+      },
+      {
+        "question_id": "000002",
+        "question_type": "Description",
+        "temporal": "Backward Tracing",
+        "task": "Object Narration",
+        "question": "Describe how <object 7> moved up to now.",
+        "options": [],
+        "answer": [
+          "The red square moved from the left side of the frame to the right."
+        ],
+        "query_frame_name": "00000011.jpg",
+        "query_frame_index": 11,
+        "target_objects": {
+          "<object 7>": {
+            "obj_id": "7",
+            "point": [
+              82,
+              28
+            ],
+            "box": [
+              74,
+              20,
+              16,
+              16
+            ],
+            "mask": null
+          }
+        }
+      }
+    ]
+  }
+]

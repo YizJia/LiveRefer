@@ -1,0 +1,8 @@
+{
+  "question_id": "000002",
+  "texts": {
+    "reference": "The red square moved from the left side of the frame to the right.",
+    "prediction": "The red square moved to the right."
+  },
+  "scores": {"TGA": 5, "TSC": 5, "ETC": 3, "SRF": 4, "NSC": 4}
+}
