@@ -39,9 +39,7 @@ The paper reports results on 3,048 questions across 454 videos. The two baseline
 | Human | — | 94.24 | 4.72 |
 | **Proprietary models** | | | |
 | GPT-6-Astra | 32 frames | 68.08 | 3.30 |
-| GPT-6.3-Astra | 32 frames | **71.93** | 3.58 |
 | Gemini-4-Neon | 32 frames | 66.83 | 3.31 |
-| Gemini-4-Carbon | 32 frames | 71.90 | **3.61** |
 | **Open-source generalist models** | | | |
 | [Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B) | 32 frames | 50.65 | 2.48 |
 | [Kimi-K3.1-Pro](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) | 32 frames | 63.58 | 3.19 |
@@ -52,12 +50,14 @@ The paper reports results on 3,048 questions across 454 videos. The two baseline
 | [SimpleStream-8B](https://github.com/EvolvingLMMs-Lab/SimpleStream) | 1 fps | 46.12 | 2.25 |
 | **Object-centric models** | | | |
 | [UniPixel-7B](https://github.com/PolyU-ChenLab/UniPixel) | 16 frames | 56.71 | 2.56 |
-| [CycleGRPO-4B](https://github.com/devinxzhang/CycleGRPO) | 16 frames | 60.88 | 3.05 |
+| [CycleGRPO-4B](https://github.com/devinxzhang/CycleGRPO) | 16 frames | 60.87 | 3.05 |
 | **Object-centric streaming models** | | | |
 | Baseline-3B | 1 fps | 56.55 | 2.34 |
 | **LiveRefer-3B** | 1 fps | 66.10 | 3.34 |
 | Baseline-7B | 1 fps | 60.13 | 2.45 |
-| **LiveRefer-7B** | 1 fps | 69.40 | 3.48 |
+| **LiveRefer-7B** | 1 fps | **69.40** | **3.48** |
+
+Bold scores indicate the best result in each column among the models shown. Human scores are included for reference.
 
 Fixed frame counts refer to samples from the video up to each query. Streaming models process frames chronologically at the indicated rate. MCQ accuracy pools all multiple-choice questions. Object Narration (ON) averages [five criteria](evaluation/judge.txt) scored by GPT-5.5 in the paper.
 
