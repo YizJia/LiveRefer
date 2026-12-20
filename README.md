@@ -7,24 +7,32 @@
   <a href="#quick-start"><img alt="Quick Start" src="https://img.shields.io/badge/Quick%20Start-087f73"></a>
 </p>
 
-## Introduction
+## Overview
 
-A user points to an object in a live video and asks, *“Where was it a minute ago?”* The model only learns which object matters when the question arrives.
-
-**LiveRefer** is a training-free framework for **Object-Centric Streaming Video Understanding (OC-SVU)**. A **Dual Memory Bank** stores visual evidence as the video plays. **Retrieval-Augmented Propagation** traces the selected object back through earlier frames.
-
-**[LiveRefer-Bench](https://huggingface.co/datasets/yzjiaINcv/LiveRefer-Bench)** tests how well models recover an object's history, describe its current state and predict what happens next using only frames observed so far.
+A user points to an object in a live video and asks, *“Where was it a minute ago?”* The model must recover the object's history using only what it has seen so far. We call this task **Object-Centric Streaming Video Understanding (OC-SVU)**.
 
 > [!NOTE]
 > During peer review, we provide the benchmark and the evaluation toolkit.
 
-![A user marks an object on the current frame and asks about its past, present or likely future.](assets/illustration.webp)
+![An object is selected at query time. Questions ask about its past, present or likely future.](assets/illustration.webp)
+
+### LiveRefer
+
+**LiveRefer** is a training-free framework for OC-SVU. Before a query arrives, the **Dual Memory Bank** stores visual context and keyframes. Once the user selects an object, **Retrieval-Augmented Propagation** retrieves relevant frames and traces the object across them.
+
+![LiveRefer stores visual context and keyframes, retrieves earlier views of the selected object, and propagates its mask.](assets/liverefer.webp)
+
+### LiveRefer-Bench
+
+[**LiveRefer-Bench**](https://huggingface.co/datasets/yzjiaINcv/LiveRefer-Bench) covers nine tasks across **Backward Tracing**, **Real-time Perception** and **Forward Reasoning**. Eight use multiple choice. **Object Narration** asks for the object's history in the model's own words.
+
+![Examples of all nine tasks, with question times and target objects marked on the video frames.](assets/liverefer-bench.webp)
 
 ## Main Results
 
 At 1 fps, **LiveRefer-7B** improves multiple-choice accuracy by **9.27 percentage points** and Object Narration score by **1.03 points** over its streaming baseline.
 
-The paper reports results on **LiveRefer-Bench** across 3,048 questions, 454 videos and nine tasks. The two baselines adapt UniPixel to streaming input without the LiveRefer memory and retrieval modules.
+The paper reports results on 3,048 questions across 454 videos. The two baselines adapt UniPixel to streaming input without the LiveRefer memory and retrieval modules.
 
 | Model | Input | MCQ accuracy (%) ↑ | ON score (0–5) ↑ |
 |:--|:--:|--:|--:|
