@@ -12,7 +12,7 @@ from benchmark import EXAMPLE, PREDICTIONS, grounded, questions
 
 def prefix(root, entry, q):
     source, video = entry["video_source"], entry["video_id"]
-    if source not in {"LVOSv2", "EgoMask", "AgiBotWorld", "ScanNet"} or Path(video).name != video or video in {"", ".."}:
+    if source not in {"LVOSv2", "Ego4D", "AgiBotWorld", "ScanNet"} or Path(video).name != video or video in {"", ".."}:
         raise ValueError("Invalid video source or identifier")
     path = root / source / video
     end = q["query_frame_index"]

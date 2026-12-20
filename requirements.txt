@@ -1,2 +1,3 @@
 Pillow>=10
 av>=12
+openai>=1.0

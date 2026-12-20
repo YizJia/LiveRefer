@@ -28,17 +28,29 @@ class EvaluationTests(unittest.TestCase):
             list(prefix(EXAMPLE.parent / "data", self.entry, dict(self.q, query_frame_index=3)))
 
     def test_mp4_stops_at_query(self):
-        (self.root / "ScanNet").mkdir()
-        with av.open(str(self.root / "ScanNet/clip.mp4"), "w") as container:
+        clip = self.root / "clip.mp4"
+        with av.open(str(clip), "w") as container:
             stream = container.add_stream("mpeg4", rate=30)
             stream.codec_context.width = stream.codec_context.height = 32
             for i in range(3):
                 frame = av.VideoFrame.from_image(Image.new("RGB", (32, 32), (i * 90, 0, 0)))
                 container.mux(stream.encode(frame))
             container.mux(stream.encode())
-        entry = dict(video_source="ScanNet", video_id="clip")
-        frames = prefix(self.root, entry, dict(query_frame_index=1))
-        self.assertEqual([idx for idx, _ in frames], [0, 1])
+        for source in ("Ego4D", "AgiBotWorld", "ScanNet"):
+            with self.subTest(source=source):
+                folder = self.root / source
+                folder.mkdir()
+                (folder / clip.name).write_bytes(clip.read_bytes())
+                entry = dict(video_source=source, video_id="clip")
+                frames = prefix(self.root, entry, dict(query_frame_index=1))
+                self.assertEqual([idx for idx, _ in frames], [0, 1])
+
+    def test_rejects_invalid_video_sources(self):
+        for source in ("EgoMask", "unknown"):
+            with self.subTest(source=source):
+                entry = dict(video_source=source, video_id="clip")
+                with self.assertRaisesRegex(ValueError, "Invalid video source"):
+                    next(prefix(self.root, entry, dict(query_frame_index=1)))
 
     def test_invalid_answers_stay_in_denominator(self):
         pairs = [(self.q, s) for s in ["a", "A person walked away.", "A or B", "C", None]]
