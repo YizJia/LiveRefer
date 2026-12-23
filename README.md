@@ -2,7 +2,7 @@
 
 <p align="center">
   <img alt="Project Page (Coming Soon)" src="https://img.shields.io/badge/Project_Page-Coming%20Soon-777f89">
-  <img alt="Paper (Under Review)" src="https://img.shields.io/badge/Paper-Under%20Review-777f89">
+  <a href="https://arxiv.org/abs/2612.33881"><img alt="Paper (arXiv)" src="https://img.shields.io/badge/Paper-arXiv-B31B1B"></a>
   <a href="https://huggingface.co/datasets/yzjiaINcv/LiveRefer-Bench"><img alt="LiveRefer-Bench on Hugging Face" src="https://img.shields.io/badge/Hugging_Face-LiveRefer--Bench-f3b63d"></a>
   <a href="#quick-start"><img alt="Quick Start" src="https://img.shields.io/badge/Quick%20Start-087f73"></a>
 </p>
@@ -12,7 +12,7 @@
 A user points to an object in a live video and asks, *“Where was it a minute ago?”* The model must recover the object's history using only what it has seen so far. We call this task **Object-Centric Streaming Video Understanding (OC-SVU)**.
 
 > [!NOTE]
-> During peer review, we provide the benchmark and the evaluation toolkit.
+> The LiveRefer [paper](https://arxiv.org/abs/2612.33881), [benchmark](https://huggingface.co/datasets/yzjiaINcv/LiveRefer-Bench), and evaluation toolkit are publicly available. We will release the source code for the LiveRefer method in a future update.
 
 ![An object is selected at query time. Questions ask about its past, present or likely future.](assets/illustration.webp)
 
@@ -32,7 +32,7 @@ A user points to an object in a live video and asks, *“Where was it a minute a
 
 At 1 fps, **LiveRefer-7B** improves multiple-choice accuracy by **9.27 percentage points** and Object Narration score by **1.03 points** over its streaming baseline.
 
-The paper reports results on 3,048 questions across 454 videos. The two baselines adapt UniPixel to streaming input without the LiveRefer memory and retrieval modules.
+The [paper](https://arxiv.org/abs/2612.33881) reports results on 3,048 questions across 454 videos. The two baselines adapt UniPixel to streaming input without the LiveRefer memory and retrieval modules.
 
 | Model | Input | MCQ accuracy (%) ↑ | ON score (0–5) ↑ |
 |:--|:--:|--:|--:|
@@ -111,6 +111,25 @@ bash scripts/eval_narration.sh --benchmark "$BENCHMARK" \
 ```
 
 See the [evaluation guide](docs/EVALUATION.md) for the streaming protocol, scoring rules and differences from the paper's evaluation.
+
+## Citation
+
+If you find LiveRefer or LiveRefer-Bench useful in your research, please consider citing our paper.
+
+```bibtex
+@misc{jia2026liverefer,
+  title         = {{LiveRefer}: Towards Object-Centric Streaming Video Understanding},
+  author        = {Yizhen Jia and Zhiyuan Qi and Yue Feng and Qijia Lu
+                   and Zheshuo Chen and Cong Pan and Huazhu Fu
+                   and Wentong Li and Jie Qin},
+  year          = {2026},
+  eprint        = {2612.33881},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.33881},
+  doi           = {10.48550/arXiv.2612.33881}
+}
+```
 
 ## License & Acknowledgments
 
